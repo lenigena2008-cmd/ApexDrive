@@ -111,6 +111,15 @@ break;
 ApplyPaintConfig(Preset);
 }
 
+void UApexVehicleMaterialComponent::SetWindshieldRainParams(float DropletDensity, float RainFlowSpeed)
+{
+if (WindshieldMID)
+{
+WindshieldMID->SetScalarParameterValue(FName("DropletDensity"), FMath::Clamp(DropletDensity, 0.0f, 1.0f));
+WindshieldMID->SetScalarParameterValue(FName("RainFlowSpeed"), FMath::Max(RainFlowSpeed, 0.0f));
+}
+}
+
 void UApexVehicleMaterialComponent::HandleTelemetryUpdated(const FApexVehicleTelemetry& Telemetry)
 {
 const UWorld* World = GetWorld();

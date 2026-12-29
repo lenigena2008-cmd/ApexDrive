@@ -28,6 +28,9 @@ void ApplyPaintConfig(const FApexCarPaintConfig& NewConfig);
 UFUNCTION(BlueprintCallable, Category = "Apex|Visual")
 void ApplyPaintPreset(EApexCarPaintFinish Finish, FLinearColor Color);
 
+UFUNCTION(BlueprintCallable, Category = "Apex|Visual")
+void SetWindshieldRainParams(float DropletDensity, float RainFlowSpeed);
+
 UFUNCTION(BlueprintPure, Category = "Apex|Visual")
 const FApexCarPaintConfig& GetPaintConfig() const { return PaintConfig; }
 

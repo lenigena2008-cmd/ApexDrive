@@ -27,7 +27,8 @@ Voir le guide complet dans [`Docs/BUILD_WINDOWS_EXE.md`](Docs/BUILD_WINDOWS_EXE.
 
 ## Statut des phases
 - **Phase 1 — Fondation :** Code et configs poussés sur GitHub.
-- **Phase 2 — Véhicule (Ardenne GT8) :** Code C++ poussé (physique Chaos, ABS/TCS/ESC, 5 caméras, adhérence sol/pluie, phares/clignotants/essuie-glaces, télémétrie). Intégration Blueprint/mesh à faire dans l'éditeur.
-- **Phase 3 — Monde ouvert (Val d'Ardenne) :** Code C++ et configs World Partition poussés (routes splines, HISM végétation, volumes de secteurs/tunnels, `UApexWorldManagerSubsystem`, guide `Docs/WORLD_PARTITION_VAL_DARDENNE.md`).
-- **Phase 4 — Qualité visuelle & App Windows :** Code C++ poussé (`ApexVehicleMaterialComponent`, `ApexVisualDirectorActor` + PostProcess EV100 + MPC + lampadaires poolés), config packaging Win64, script `Scripts/Package_Win64.ps1`, guides `Docs/MATERIALS_AND_LIGHTING_PBR.md` et `Docs/BUILD_WINDOWS_EXE.md`. Assets PBR et packaging local à exécuter dans UE 5.5.
-- **Phases 5 à 8 :** À venir.
+- **Phase 2 — Véhicule (Ardenne GT8) :** Code C++ poussé (physique Chaos, ABS/TCS/ESC, 5 caméras, adhérence sol/pluie, phares/clignotants/essuie-glaces, télémétrie).
+- **Phase 3 — Monde ouvert (Val d'Ardenne) :** Code C++ et configs World Partition poussés (routes splines, HISM végétation, volumes de secteurs/tunnels, `UApexWorldManagerSubsystem`).
+- **Phase 4 — Qualité visuelle & App Windows :** Code C++ poussé (`ApexVehicleMaterialComponent`, `ApexVisualDirectorActor`, config packaging Win64, script `Scripts/Package_Win64.ps1`).
+- **Phase 5 — Météo dynamique & Cycle jour/nuit :** Code C++ poussé (`ApexWeatherDirectorActor` pluie/brouillard/mouillage-séchage/soleil-lune/tunnel, `ApexVehicleWeatherEffectsComponent` projections pneus/splashes flaques/gouttes pare-brise, guide `Docs/WEATHER_AND_DAYNIGHT.md`). Assets Niagara à créer dans UE 5.5.
+- **Phases 6 à 8 :** À venir.
