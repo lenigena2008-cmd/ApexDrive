@@ -21,5 +21,6 @@ Simulateur de conduite en monde ouvert photoréaliste sous **Unreal Engine 5.5 (
 
 ## Statut des phases
 - **Phase 1 — Fondation :** Code et configs poussés sur GitHub.
-- **Phase 2 — Véhicule (Ardenne GT8) :** Code C++ poussé (physique Chaos, ABS/TCS/ESC, 5 caméras, adhérence sol/pluie, phares/clignotants/essuie-glaces, télémétrie). À intégrer sur le mesh squelettique + `IMC_Driving` dans l'éditeur.
-- **Phases 3 à 8 :** À venir.
+- **Phase 2 — Véhicule (Ardenne GT8) :** Code C++ poussé (physique Chaos, ABS/TCS/ESC, 5 caméras, adhérence sol/pluie, phares/clignotants/essuie-glaces, télémétrie). Intégration Blueprint/mesh à faire dans l'éditeur.
+- **Phase 3 — Monde ouvert (Val d'Ardenne) :** Code C++ et configs World Partition poussés (générateur spline routes/glissières/lampadaires, scatter HISM végétation, volumes de secteurs/tunnels, `UApexWorldManagerSubsystem`, guide `Docs/WORLD_PARTITION_VAL_DARDENNE.md`). Carte `L_ValDArdenne.umap` et assets 3D à assembler dans l'éditeur.
+- **Phases 4 à 8 :** À venir.
