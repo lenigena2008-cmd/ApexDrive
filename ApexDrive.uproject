@@ -1,0 +1,38 @@
+{
+"FileVersion": 3,
+"EngineAssociation": "5.5",
+"Category": "",
+"Description": "Photorealistic Open-World Driving Simulator optimized for RTX 5060 Ti 8 GB at 1080p",
+"Modules": [
+{
+"Name": "ApexDrive",
+"Type": "Runtime",
+"LoadingPhase": "Default",
+"AdditionalDependencies": [
+"Engine",
+"ChaosVehicles"
+]
+}
+],
+"Plugins": [
+{
+"Name": "ModelingToolsEditorMode",
+"Enabled": true,
+"TargetAllowList": [
+"Editor"
+]
+},
+{
+"Name": "ChaosVehiclesPlugin",
+"Enabled": true
+},
+{
+"Name": "EnhancedInput",
+"Enabled": true
+},
+{
+"Name": "Niagara",
+"Enabled": true
+}
+]
+}

@@ -1,0 +1,30 @@
+using UnrealBuildTool;
+
+public class ApexDrive : ModuleRules
+{
+public ApexDrive(ReadOnlyTargetRules Target) : base(Target)
+{
+PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+PublicDependencyModuleNames.AddRange(new string[]
+{
+"Core",
+"CoreUObject",
+"Engine",
+"InputCore",
+"EnhancedInput",
+"ChaosVehicles",
+"PhysicsCore",
+"Niagara",
+"UMG"
+});
+
+PrivateDependencyModuleNames.AddRange(new string[]
+{
+"Slate",
+"SlateCore",
+"RenderCore",
+"RHI"
+});
+}
+}
