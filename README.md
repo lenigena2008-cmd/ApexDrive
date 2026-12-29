@@ -19,6 +19,7 @@ Simulateur de conduite en monde ouvert photoréaliste sous **Unreal Engine 5.5 (
 2. Ouvrir `ApexDrive.sln` et compiler en **Development Editor | Win64**.
 3. Ouvrir `ApexDrive.uproject`.
 
-## Statut
-- **Phase 1 — Fondation :** Terminée (code et configuration poussés, compilation locale à valider).
-- **Phase 2 — Véhicule :** À venir.
+## Statut des phases
+- **Phase 1 — Fondation :** Code et configs poussés sur GitHub.
+- **Phase 2 — Véhicule (Ardenne GT8) :** Code C++ poussé (physique Chaos, ABS/TCS/ESC, 5 caméras, adhérence sol/pluie, phares/clignotants/essuie-glaces, télémétrie). À intégrer sur le mesh squelettique + `IMC_Driving` dans l'éditeur.
+- **Phases 3 à 8 :** À venir.
