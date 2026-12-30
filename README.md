@@ -31,5 +31,6 @@ Voir [`Docs/BUILD_WINDOWS_EXE.md`](Docs/BUILD_WINDOWS_EXE.md) :
 - **Phase 3 — Monde ouvert (Val d'Ardenne) :** Code C++ et configs World Partition poussés (routes splines, HISM végétation, volumes de secteurs/tunnels, `UApexWorldManagerSubsystem`).
 - **Phase 4 — Qualité visuelle & App Windows :** Code C++ poussé (`ApexVehicleMaterialComponent`, `ApexVisualDirectorActor`, config packaging Win64, script `Scripts/Package_Win64.ps1`).
 - **Phase 5 — Météo dynamique & Cycle jour/nuit :** Code C++ poussé (`ApexWeatherDirectorActor`, `ApexVehicleWeatherEffectsComponent`, guide `Docs/WEATHER_AND_DAYNIGHT.md`).
-- **Phase 6 — Immersion (Trafic, Audio, UI) :** Code C++ poussé (`ApexGameInstance`, `ApexTrafficLightActor`, `ApexTrafficVehicleActor`, `ApexTrafficManagerActor`, `ApexVehicleAudioComponent`, `ApexHUD`/`ApexHUDWidget`, `ApexMainMenuWidget`, `ApexSettingsWidget`, guide `Docs/TRAFFIC_AUDIO_UI_SETUP.md`). Assets audio, trafic et Widget Blueprints à assembler dans UE 5.5.
-- **Phases 7 à 8 :** À venir.
+- **Phase 6 — Immersion (Trafic, Audio, UI) :** Code C++ poussé (`ApexGameInstance`, trafic IA poolé, feux, `ApexVehicleAudioComponent`, HUD/menu/paramètres, guide `Docs/TRAFFIC_AUDIO_UI_SETUP.md`).
+- **Phase 7 — Optimisation NVIDIA & VRAM 8 Go :** Code C++ poussé (`ApexNVIDIASubsystem`, garde-fous VRAM 8 Go, fallback TSR automatique, scripts `Check_NVIDIA_Plugins.ps1` et `Profile_Win64.ps1`, guide `Docs/NVIDIA_OPTIMIZATION_AND_PROFILING.md`). Binaires officiels NVIDIA DLSS/Streamline/Reflex à installer et tester localement sur RTX 5060 Ti.
+- **Phase 8 — Finalisation :** À venir.

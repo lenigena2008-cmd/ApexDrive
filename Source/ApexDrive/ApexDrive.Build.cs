@@ -27,7 +27,12 @@ PrivateDependencyModuleNames.AddRange(new string[]
 "Slate",
 "SlateCore",
 "RenderCore",
-"RHI"
+"RHI",
+"Projects"
 });
+
+// Note Phase 7 : apres installation locale et verification des plugins officiels
+// NVIDIA UE 5.5 dans Plugins/NVIDIA/, ajouter ici uniquement les modules reels
+// exposes par les .uplugin correspondants (ne pas activer avant installation).
 }
 }
