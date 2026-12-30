@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Graphics/ApexGraphicsTypes.h"
+#include "Traffic/ApexTrafficTypes.h"
 #include "ApexGameUserSettings.generated.h"
 
 UCLASS(config = GameUserSettings)
@@ -46,6 +47,24 @@ void SetFrameGenerationEnabled(bool bEnabled);
 UFUNCTION(BlueprintPure, Category = "Apex|Graphics")
 bool IsFrameGenerationEnabled() const { return bFrameGeneration; }
 
+UFUNCTION(BlueprintCallable, Category = "Apex|Graphics")
+void SetMotionBlurEnabled(bool bEnabled);
+
+UFUNCTION(BlueprintPure, Category = "Apex|Graphics")
+bool IsMotionBlurEnabled() const { return bMotionBlurEnabled; }
+
+UFUNCTION(BlueprintCallable, Category = "Apex|Graphics")
+void SetAmbientOcclusionLevel(int32 Level0To3);
+
+UFUNCTION(BlueprintPure, Category = "Apex|Graphics")
+int32 GetAmbientOcclusionLevel() const { return AmbientOcclusionLevel; }
+
+UFUNCTION(BlueprintCallable, Category = "Apex|Traffic")
+void SetTrafficDensity(EApexTrafficDensity Density);
+
+UFUNCTION(BlueprintPure, Category = "Apex|Traffic")
+EApexTrafficDensity GetTrafficDensity() const { return TrafficDensity; }
+
 virtual void ApplyNonResolutionSettings() override;
 
 protected:
@@ -65,4 +84,13 @@ bool bHardwareRayTracing;
 
 UPROPERTY(config)
 bool bFrameGeneration;
+
+UPROPERTY(config)
+bool bMotionBlurEnabled;
+
+UPROPERTY(config)
+int32 AmbientOcclusionLevel;
+
+UPROPERTY(config)
+EApexTrafficDensity TrafficDensity;
 };

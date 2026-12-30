@@ -3,6 +3,7 @@
 #include "Visual/ApexVisualTypes.h"
 #include "World/ApexWorldManagerSubsystem.h"
 #include "Vehicle/ApexSportsCarPawn.h"
+#include "Core/ApexGameInstance.h"
 #include "Components/SceneComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/SkyLightComponent.h"
@@ -37,6 +38,16 @@ ResolveSceneReferences();
 if (RainNiagaraSystem && RainNiagaraComp)
 {
 RainNiagaraComp->SetAsset(RainNiagaraSystem);
+}
+
+if (UApexGameInstance* GI = GetGameInstance<UApexGameInstance>())
+{
+if (GI->bHasPendingSessionOverrides)
+{
+InitialWeather = GI->PendingWeatherPreset;
+InitialTimeOfDayHours = UApexGameInstance::TimePresetToHours(GI->PendingTimePreset);
+GI->ClearPendingSessionOverrides();
+}
 }
 
 CurrentState.TimeOfDayHours = FMath::Fmod(FMath::Max(InitialTimeOfDayHours, 0.0f), 24.0f);
@@ -126,15 +137,7 @@ OnWeatherUpdated.Broadcast(CurrentState);
 
 void AApexWeatherDirectorActor::SetTimePreset(EApexTimePreset Preset)
 {
-switch (Preset)
-{
-case EApexTimePreset::Dawn:     SetTimeOfDay(6.25f);  break;
-case EApexTimePreset::Morning:  SetTimeOfDay(9.50f);  break;
-case EApexTimePreset::Midday:   SetTimeOfDay(13.00f); break;
-case EApexTimePreset::Sunset:   SetTimeOfDay(19.50f); break;
-case EApexTimePreset::Twilight: SetTimeOfDay(21.25f); break;
-case EApexTimePreset::Night:    SetTimeOfDay(23.50f); break;
-}
+SetTimeOfDay(UApexGameInstance::TimePresetToHours(Preset));
 }
 
 void AApexWeatherDirectorActor::SetTimeOfDay(float Hours0To24)
@@ -199,12 +202,10 @@ else
 CurrentState.bInTunnel = false;
 }
 
-// Smooth rainfall, fog and wind transitions
 CurrentState.RainIntensity = FMath::FInterpTo(CurrentState.RainIntensity, TargetRain, DeltaSeconds, 0.35f);
 CurrentState.FogDensity = FMath::FInterpTo(CurrentState.FogDensity, TargetFogDensity, DeltaSeconds, 0.30f);
 CurrentState.WindSpeedMs = FMath::FInterpTo(CurrentState.WindSpeedMs, TargetWindMs, DeltaSeconds, 0.25f);
 
-// Progressive wetting vs slow realistic evaporation
 const float TargetWetness = FMath::Clamp(CurrentState.RainIntensity * 1.15f, 0.0f, 1.0f);
 if (CurrentState.RoadWetness < TargetWetness)
 {
@@ -254,7 +255,6 @@ SunComp->SetIntensity(Intensity);
 }
 else
 {
-// Subtle moonlight opposite to sun direction
 const float MoonElev = FMath::Clamp(-CurrentState.SunElevationDeg, 12.0f, MaxSunElevationDeg);
 const float MoonAzimuth = FMath::Fmod(SunAzimuthDeg + 180.0f, 360.0f);
 

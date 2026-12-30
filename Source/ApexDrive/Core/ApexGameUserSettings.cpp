@@ -8,6 +8,9 @@ UApexGameUserSettings::UApexGameUserSettings(const FObjectInitializer& ObjectIni
 , ReflexMode(EApexReflexMode::On)
 , bHardwareRayTracing(false)
 , bFrameGeneration(false)
+, bMotionBlurEnabled(false)
+, AmbientOcclusionLevel(2)
+, TrafficDensity(EApexTrafficDensity::Medium)
 {
 }
 
@@ -31,9 +34,13 @@ SetFoliageQuality(1);
 SetViewDistanceQuality(1);
 SetPostProcessingQuality(1);
 SetVisualEffectQuality(1);
+SetAntiAliasingQuality(1);
 bHardwareRayTracing = false;
 bFrameGeneration = false;
+bMotionBlurEnabled = false;
+AmbientOcclusionLevel = 1;
 DLSSMode = EApexDLSSMode::Performance;
+TrafficDensity = EApexTrafficDensity::Low;
 break;
 
 case EApexGraphicsPreset::UltraRealistic:
@@ -45,9 +52,13 @@ SetFoliageQuality(2);
 SetViewDistanceQuality(2);
 SetPostProcessingQuality(2);
 SetVisualEffectQuality(2);
+SetAntiAliasingQuality(2);
 bHardwareRayTracing = false;
 bFrameGeneration = false;
+bMotionBlurEnabled = false;
+AmbientOcclusionLevel = 2;
 DLSSMode = EApexDLSSMode::Quality;
+TrafficDensity = EApexTrafficDensity::Medium;
 break;
 
 case EApexGraphicsPreset::ExtremeQuality:
@@ -59,9 +70,13 @@ SetFoliageQuality(3);
 SetViewDistanceQuality(3);
 SetPostProcessingQuality(3);
 SetVisualEffectQuality(3);
+SetAntiAliasingQuality(3);
 bHardwareRayTracing = true;
 bFrameGeneration = false;
+bMotionBlurEnabled = false;
+AmbientOcclusionLevel = 3;
 DLSSMode = EApexDLSSMode::Quality;
+TrafficDensity = EApexTrafficDensity::High;
 break;
 }
 
@@ -93,6 +108,23 @@ bFrameGeneration = bEnabled;
 ApplyRendererCVars();
 }
 
+void UApexGameUserSettings::SetMotionBlurEnabled(bool bEnabled)
+{
+bMotionBlurEnabled = bEnabled;
+ApplyRendererCVars();
+}
+
+void UApexGameUserSettings::SetAmbientOcclusionLevel(int32 Level0To3)
+{
+AmbientOcclusionLevel = FMath::Clamp(Level0To3, 0, 3);
+ApplyRendererCVars();
+}
+
+void UApexGameUserSettings::SetTrafficDensity(EApexTrafficDensity Density)
+{
+TrafficDensity = Density;
+}
+
 void UApexGameUserSettings::ApplyNonResolutionSettings()
 {
 Super::ApplyNonResolutionSettings();
@@ -106,6 +138,17 @@ if (IConsoleVariable* CVarHWRT = IConsoleManager::Get().FindConsoleVariable(TEXT
 CVarHWRT->Set(bHardwareRayTracing ? 1 : 0, ECVF_SetByGameSetting);
 }
 
+if (IConsoleVariable* CVarMotionBlur = IConsoleManager::Get().FindConsoleVariable(TEXT("r.MotionBlurQuality")))
+{
+CVarMotionBlur->Set(bMotionBlurEnabled ? 2 : 0, ECVF_SetByGameSetting);
+}
+
+if (IConsoleVariable* CVarAO = IConsoleManager::Get().FindConsoleVariable(TEXT("r.AmbientOcclusionLevels")))
+{
+CVarAO->Set(AmbientOcclusionLevel, ECVF_SetByGameSetting);
+}
+
+// NVIDIA plugin CVars are checked safely at runtime until official UE 5.5 plugins are installed in Phase 7
 if (IConsoleVariable* CVarDLSS = IConsoleManager::Get().FindConsoleVariable(TEXT("r.NGX.DLSS.Enable")))
 {
 CVarDLSS->Set(DLSSMode != EApexDLSSMode::Off ? 1 : 0, ECVF_SetByGameSetting);

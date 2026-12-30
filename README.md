@@ -20,7 +20,7 @@ Simulateur de conduite en monde ouvert photoréaliste sous **Unreal Engine 5.5 (
 3. Ouvrir `ApexDrive.uproject`.
 
 ## Générer l'application Windows autonome (`.exe`)
-Voir le guide complet dans [`Docs/BUILD_WINDOWS_EXE.md`](Docs/BUILD_WINDOWS_EXE.md) :
+Voir [`Docs/BUILD_WINDOWS_EXE.md`](Docs/BUILD_WINDOWS_EXE.md) :
 ```powershell
 .\Scripts\Package_Win64.ps1 -Configuration Shipping
 ```
@@ -30,5 +30,6 @@ Voir le guide complet dans [`Docs/BUILD_WINDOWS_EXE.md`](Docs/BUILD_WINDOWS_EXE.
 - **Phase 2 — Véhicule (Ardenne GT8) :** Code C++ poussé (physique Chaos, ABS/TCS/ESC, 5 caméras, adhérence sol/pluie, phares/clignotants/essuie-glaces, télémétrie).
 - **Phase 3 — Monde ouvert (Val d'Ardenne) :** Code C++ et configs World Partition poussés (routes splines, HISM végétation, volumes de secteurs/tunnels, `UApexWorldManagerSubsystem`).
 - **Phase 4 — Qualité visuelle & App Windows :** Code C++ poussé (`ApexVehicleMaterialComponent`, `ApexVisualDirectorActor`, config packaging Win64, script `Scripts/Package_Win64.ps1`).
-- **Phase 5 — Météo dynamique & Cycle jour/nuit :** Code C++ poussé (`ApexWeatherDirectorActor` pluie/brouillard/mouillage-séchage/soleil-lune/tunnel, `ApexVehicleWeatherEffectsComponent` projections pneus/splashes flaques/gouttes pare-brise, guide `Docs/WEATHER_AND_DAYNIGHT.md`). Assets Niagara à créer dans UE 5.5.
-- **Phases 6 à 8 :** À venir.
+- **Phase 5 — Météo dynamique & Cycle jour/nuit :** Code C++ poussé (`ApexWeatherDirectorActor`, `ApexVehicleWeatherEffectsComponent`, guide `Docs/WEATHER_AND_DAYNIGHT.md`).
+- **Phase 6 — Immersion (Trafic, Audio, UI) :** Code C++ poussé (`ApexGameInstance`, `ApexTrafficLightActor`, `ApexTrafficVehicleActor`, `ApexTrafficManagerActor`, `ApexVehicleAudioComponent`, `ApexHUD`/`ApexHUDWidget`, `ApexMainMenuWidget`, `ApexSettingsWidget`, guide `Docs/TRAFFIC_AUDIO_UI_SETUP.md`). Assets audio, trafic et Widget Blueprints à assembler dans UE 5.5.
+- **Phases 7 à 8 :** À venir.

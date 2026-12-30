@@ -18,7 +18,8 @@ PublicDependencyModuleNames.AddRange(new string[]
 "ChaosVehicles",
 "PhysicsCore",
 "Niagara",
-"UMG"
+"UMG",
+"AudioExtensions"
 });
 
 PrivateDependencyModuleNames.AddRange(new string[]
